@@ -4,7 +4,7 @@ Tags: uptime, monitoring, woocommerce, checkout, status page
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,7 +109,7 @@ Yes, site by site: each site connects with its own key. Deleting the plugin clea
 
 == Changelog ==
 
-= Unreleased =
+= 0.2.1 =
 * The settings forms end the request right after their redirection.
 * The readme describes the screenshot of the last failure, loaded from Pathly in the dashboard box.
 * Translations come from the translate.wordpress.org language packs; no translation file is bundled.
