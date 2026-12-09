@@ -70,7 +70,7 @@ contains() { grep -q -- "$1" "$PAGE" || fail "$2"; }
 step "Build and start WordPress"
 bash bin/build.sh >/dev/null
 python3 -m zipfile -l dist/pathly.zip | grep -E '\.(po|mo|pot|l10n\.php)\b|/languages/' && fail "translation files in the archive"
-grep -rn "load_plugin_textdomain" dist/pathly && fail "load_plugin_textdomain() in the archive"
+grep -rn --include="*.php" "load_plugin_textdomain" dist/pathly && fail "load_plugin_textdomain() in the archive"
 rm -rf "$FIXTURES" && fixture 1.0 && fixture 1.1
 npx wp-env start >/dev/null
 [ "$(wp eval 'echo WP_DEBUG ? "on" : "off";')" = "on" ] || fail "WP_DEBUG is not on"

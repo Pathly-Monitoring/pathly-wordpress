@@ -112,7 +112,7 @@ Yes, site by site: each site connects with its own key. Deleting the plugin clea
 = Unreleased =
 * The settings forms end the request right after their redirection.
 * The readme describes the screenshot of the last failure, loaded from Pathly in the dashboard box.
-* Translations come from translate.wordpress.org: the plugin no longer ships .po/.mo files nor calls load_plugin_textdomain().
+* Translations come from the translate.wordpress.org language packs; no translation file is bundled.
 
 = 0.2.0 =
 * Plugin for WordPress and WooCommerce: API key, Ping set up for you, Flow prepared by Lumi, replay after updates, dashboard box, status badge (shortcode and block).
