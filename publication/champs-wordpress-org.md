@@ -21,7 +21,7 @@ Si la page ne propose plus d'envoyer une nouvelle version (revue commencée), ne
 | Nom | Pathly – Uptime and Checkout Monitoring |
 | Contributeur | `pathly` (doit être le nom du compte WordPress.org) |
 | Étiquettes (5 au plus) | uptime, monitoring, woocommerce, checkout, status page |
-| Requires at least / Tested up to / Requires PHP | 6.4 / 7.1 (dernière version : 7.1.4 au 04/11/2026) / 7.4 |
+| Requires at least / Tested up to / Requires PHP | 6.4 / 7.2 (dernière version : 7.2 au 09/12/2026) / 7.4 |
 | Stable tag | 0.2.1 |
 | Licence | GPLv2 or later |
 | Résumé (150 caractères au plus) | Know that your checkout, contact form or login still works. A Ping on your site, a Flow in a real browser, replayed after each update. |
