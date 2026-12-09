@@ -22,7 +22,7 @@ Frais : **0 €**. Pas de commission. L'annuaire WordPress.org est gratuit.
 - Ajouter `plugins@wordpress.org` aux contacts. Pas de réponse automatique sur la boîte, sinon la revue s'arrête.
 - Répondre par e-mail, en anglais, en répondant au message de revue. Chaque correction demandée se fait dans ce dépôt, passe la CI, puis on renvoie la nouvelle archive.
 - Points qu'ils regardent souvent, déjà traités : section « External service » avec les liens CGU et confidentialité (règle 6), rien n'est envoyé avant la configuration (règle 7), pas de lien ou de crédit imposé sur le site public (badge éteint par défaut, règle 10), pas de pub ni de relance insistante dans l'administration (règle 11), échappement des sorties, nonces et droits sur chaque formulaire, `exit` après chaque redirection, préfixe `pathly`.
-- Plugin Check (version du 04/11/2026) ne signale aucune erreur et un seul avertissement, laissé exprès : `load_plugin_textdomain()`. Il charge la traduction française livrée avec l'extension, tant que translate.wordpress.org ne l'a pas. Si le relecteur demande de le retirer, on le retire et la traduction passe par translate.wordpress.org (voir plus bas).
+- Revue du 06/11/2026 : l'archive ne contient plus de fichier de traduction ni d'appel à `load_plugin_textdomain()`. La traduction française passe par translate.wordpress.org (`translations/pathly-fr_FR.po`, voir plus bas). La CI bloque toute erreur ou tout avertissement de Plugin Check.
 
 ## Après l'approbation
 
@@ -41,7 +41,7 @@ Il reste en anglais. Les notes de la prochaine version s'écrivent à la main so
 ## Fiche en français
 
 - Sur https://translate.wordpress.org/projects/wp-plugins/pathly/ , demander le rôle de traducteur validé (PTE) pour le français, en tant qu'auteur.
-- Importer `languages/pathly-fr_FR.po` dans le projet « Stable », et coller les textes de `publication/fiche-fr.md` dans le projet « Readme ».
+- Importer `translations/pathly-fr_FR.po` dans le projet « Stable », et coller les textes de `publication/fiche-fr.md` dans le projet « Readme ».
 
 ## Ce qu'il ne faut pas faire
 

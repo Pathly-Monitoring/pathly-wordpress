@@ -5,7 +5,9 @@
 # Install, activate, configure through the real admin forms, prepare the Flow,
 # show the dashboard box, run a real plugin update to fire
 # upgrader_process_complete, turn the badge on and off, run Plugin Check,
-# then uninstall (files kept) and check that nothing is left.
+# then uninstall (files kept) and check that nothing is left. WP_DEBUG is on:
+# the run fails on any PHP notice, warning or deprecation from the plugin.
+# No download from WordPress.org except Plugin Check itself.
 #
 # Usage: bash tests/integration/run.sh [--keep]   (--keep leaves WordPress running)
 set -euo pipefail
@@ -15,11 +17,31 @@ BASE="http://localhost:${WP_ENV_PORT:-8890}"
 JAR="$(mktemp)"
 PAGE="$(mktemp)"
 JUNK="$(mktemp)"
-trap 'rm -f "$JAR" "$PAGE" "$JUNK"' EXIT
+ERRORS="$(mktemp)"
+FIXTURES=build/fixtures
+# On failure, the stderr of the last WP-CLI command is shown instead of being lost.
+on_exit() {
+	local code=$?
+	if [ "$code" -ne 0 ] && [ -s "$ERRORS" ]; then
+		printf '\n-- stderr of the last WP-CLI command --\n' >&2
+		tail -n 40 "$ERRORS" >&2
+	fi
+	rm -f "$JAR" "$PAGE" "$JUNK" "$ERRORS"
+}
+trap on_exit EXIT
 
 step() { printf '\n== %s\n' "$1"; }
 fail() { printf 'ÉCHEC : %s\n' "$1" >&2; exit 1; }
-wp() { MSYS_NO_PATHCONV=1 npx wp-env run cli wp "$@" 2>/dev/null | tr -d '\r'; }
+wp() { MSYS_NO_PATHCONV=1 npx wp-env run cli wp "$@" 2>"$ERRORS" | tr -d '\r'; }
+# A throwaway plugin in two versions, zipped locally: the update hook is tested
+# without downloading anything from WordPress.org.
+fixture() {
+	local version="$1"
+	local dir="$FIXTURES/src-$version/pathly-fixture"
+	mkdir -p "$dir"
+	printf '<?php\n/**\n * Plugin Name: Pathly fixture\n * Version: %s\n */\n' "$version" > "$dir/pathly-fixture.php"
+	(cd "$FIXTURES/src-$version" && python3 -m zipfile -c "../pathly-fixture-$version.zip" pathly-fixture/)
+}
 calls() { wp option get pathly_mock_calls --format=json || echo '[]'; }
 # Prints how many recorded calls match "METHOD /path-prefix".
 count() {
@@ -47,10 +69,15 @@ contains() { grep -q -- "$1" "$PAGE" || fail "$2"; }
 
 step "Build and start WordPress"
 bash bin/build.sh >/dev/null
+python3 -m zipfile -l dist/pathly.zip | grep -E '\.(po|mo|pot|l10n\.php)\b|/languages/' && fail "translation files in the archive"
+grep -rn "load_plugin_textdomain" dist/pathly && fail "load_plugin_textdomain() in the archive"
+rm -rf "$FIXTURES" && fixture 1.0 && fixture 1.1
 npx wp-env start >/dev/null
+[ "$(wp eval 'echo WP_DEBUG ? "on" : "off";')" = "on" ] || fail "WP_DEBUG is not on"
+wp eval '$log = WP_CONTENT_DIR . "/debug.log"; if ( file_exists( $log ) ) { unlink( $log ); }' >/dev/null
 wp plugin deactivate pathly >/dev/null || true
 wp option delete pathly_api_key pathly_state pathly_mock_calls >/dev/null || true
-wp plugin delete hello-dolly hello >/dev/null || true
+wp plugin delete pathly-fixture hello >/dev/null || true
 echo "WordPress $(wp core version), PHP $(MSYS_NO_PATHCONV=1 npx wp-env run cli php -r 'echo PHP_VERSION;' 2>/dev/null)"
 
 step "Activate: nothing is sent to Pathly before a key is set (rule 7)"
@@ -109,12 +136,31 @@ contains "Plan: Pro" "plan"
 contains "Flow: 1 / unlimited" "unlimited quota"
 
 step "A real plugin update fires upgrader_process_complete and replays the Flow"
-wp plugin install https://downloads.wordpress.org/plugin/hello-dolly.1.6.zip --force >/dev/null
-wp plugin update hello-dolly >/dev/null
+wp plugin install /var/www/html/wp-content/pathly-fixtures/pathly-fixture-1.0.zip --force >/dev/null
+wp eval '
+	require_once ABSPATH . "wp-admin/includes/class-wp-upgrader.php";
+	$file  = "pathly-fixture/pathly-fixture.php";
+	$offer = get_site_transient( "update_plugins" );
+	$offer = is_object( $offer ) ? $offer : new stdClass();
+	$offer->response[ $file ] = (object) array(
+		"slug"        => "pathly-fixture",
+		"plugin"      => $file,
+		"new_version" => "1.1",
+		"url"         => "",
+		"package"     => WP_CONTENT_DIR . "/pathly-fixtures/pathly-fixture-1.1.zip",
+	);
+	set_site_transient( "update_plugins", $offer );
+	$upgrader = new Plugin_Upgrader( new Automatic_Upgrader_Skin() );
+	$result   = $upgrader->upgrade( $file );
+	if ( true !== $result ) {
+		fwrite( STDERR, print_r( is_wp_error( $result ) ? $result->get_error_messages() : $upgrader->skin->get_upgrade_messages(), true ) );
+		exit( 1 );
+	}' >/dev/null || fail "update of the fixture plugin"
+[ "$(wp plugin get pathly-fixture --field=version)" = "1.1" ] || fail "fixture plugin not updated"
 wp cron event list --fields=hook --format=csv | grep -q pathly_replay_flow || fail "replay not scheduled"
 wp cron event run pathly_replay_flow >/dev/null
 [ "$(count 'POST /v1/scenarios/flow-1/run')" = "1" ] || fail "Flow not replayed"
-wp plugin delete hello-dolly >/dev/null || true
+wp plugin delete pathly-fixture >/dev/null || true
 
 step "Badge: off by default, then on, then off"
 [ -z "$(wp eval 'echo do_shortcode("[pathly_badge]");')" ] || fail "badge shown while off"
@@ -129,7 +175,7 @@ step "Plugin Check"
 wp plugin install plugin-check --activate >/dev/null
 wp plugin check pathly --format=csv --fields=type,code,message,file,line > "$PAGE" || true
 cat "$PAGE"
-grep -q '^ERROR' "$PAGE" && fail "Plugin Check reports errors"
+grep -qE '^(ERROR|WARNING)' "$PAGE" && fail "Plugin Check reports errors or warnings"
 wp plugin deactivate plugin-check >/dev/null
 
 step "Uninstall: options, transients and scheduled events are removed"
@@ -140,6 +186,14 @@ wp option get pathly_api_key >/dev/null && fail "key left"
 wp option get pathly_state >/dev/null && fail "state left"
 wp cron event list --fields=hook --format=csv | grep -q pathly_replay_flow && fail "event left"
 wp option delete pathly_mock_calls >/dev/null || true
+
+step "WP_DEBUG: no notice, warning or deprecation from the plugin"
+wp eval '$log = WP_CONTENT_DIR . "/debug.log"; if ( file_exists( $log ) ) { echo file_get_contents( $log ); }' > "$PAGE"
+if grep -i "/plugins/pathly/" "$PAGE" >/dev/null; then
+	cat "$PAGE"
+	fail "PHP messages from the plugin under WP_DEBUG"
+fi
+echo "debug.log: $(wc -l < "$PAGE") line(s), none from the plugin"
 
 if [ "${1:-}" != "--keep" ]; then
 	npx wp-env stop >/dev/null

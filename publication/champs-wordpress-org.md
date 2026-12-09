@@ -45,7 +45,5 @@ Répondre en anglais, court, en réponse à son e-mail. Modèle pour la question
 ```
 Thank you for the review.
 
-load_plugin_textdomain() loads the French translation shipped in /languages until it is available on translate.wordpress.org. If you prefer, we remove it and rely on language packs only.
-
 The plugin calls only https://api.pathlyhq.com, and only after an administrator saves an API key. The external service, the data sent and the links to the terms and privacy policy are described in the "External service: Pathly" section of readme.txt.
 ```

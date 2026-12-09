@@ -6,7 +6,8 @@
 	"port": 8890,
 	"plugins": [ "./dist/pathly" ],
 	"mappings": {
-		"wp-content/mu-plugins/pathly-api-mock.php": "./tests/integration/pathly-api-mock.php"
+		"wp-content/mu-plugins/pathly-api-mock.php": "./tests/integration/pathly-api-mock.php",
+		"wp-content/pathly-fixtures": "./build/fixtures"
 	},
 	"config": {
 		"PATHLY_API_MOCK": true,

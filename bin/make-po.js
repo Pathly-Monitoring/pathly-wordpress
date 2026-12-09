@@ -1,10 +1,10 @@
-// Builds languages/pathly-<locale>.po from languages/pathly.pot and bin/i18n/<locale>.json.
+// Builds translations/pathly-<locale>.po from translations/pathly.pot (imported into translate.wordpress.org, never shipped in the plugin) and bin/i18n/<locale>.json.
 // Usage: node bin/make-po.js fr_FR
 const fs = require( 'fs' );
 const path = require( 'path' );
 
 const locale = process.argv[ 2 ];
-const dir = path.join( __dirname, '..', 'languages' );
+const dir = path.join( __dirname, '..', 'translations' );
 const dict = JSON.parse( fs.readFileSync( path.join( __dirname, 'i18n', `${ locale }.json` ), 'utf8' ) );
 const pot = fs.readFileSync( path.join( dir, 'pathly.pot' ), 'utf8' );
 const quote = ( s ) => JSON.stringify( s );
