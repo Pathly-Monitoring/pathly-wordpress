@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Extension WordPress de [Pathly](https://pathlyhq.com). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
+Extension WordPress de [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-wordpress). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
 
 L'extension est un client de l'API publique de Pathly (`https://api.pathlyhq.com/v1`) :
 

@@ -2,7 +2,7 @@
 
 [Français](README.fr.md)
 
-WordPress plugin for [Pathly](https://pathlyhq.com). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
+WordPress plugin for [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-wordpress). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
 
 The plugin is a client of the public Pathly API (`https://api.pathlyhq.com/v1`):
 
