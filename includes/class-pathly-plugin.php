@@ -18,7 +18,6 @@ class Pathly_Plugin {
 	 * @return void
 	 */
 	public static function boot() {
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		add_action( 'init', array( 'Pathly_Badge', 'register' ) );
 		add_action( 'upgrader_process_complete', array( 'Pathly_Replay', 'on_upgrade' ), 10, 2 );
 		add_action( Pathly_Replay::HOOK, array( 'Pathly_Replay', 'run' ), 10, 0 );
@@ -26,15 +25,6 @@ class Pathly_Plugin {
 			( new Pathly_Admin() )->hooks();
 			add_action( 'wp_dashboard_setup', array( new Pathly_Dashboard(), 'register' ) );
 		}
-	}
-
-	/**
-	 * Translations shipped with the plugin (French, Spanish, German).
-	 *
-	 * @return void
-	 */
-	public static function load_textdomain() {
-		load_plugin_textdomain( 'pathly', false, dirname( plugin_basename( PATHLY_FILE ) ) . '/languages' );
 	}
 
 	/**

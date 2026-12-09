@@ -29,7 +29,7 @@ jobs:
       - name: Versions aligned (plugin header, constant, readme, block)
         run: node bin/sync-version.js --check
       - name: French translation complete
-        run: node bin/make-po.js fr_FR && git diff --exit-code -- languages/pathly-fr_FR.po
+        run: node bin/make-po.js fr_FR && git diff --exit-code -- translations/pathly-fr_FR.po
 
   unit:
     runs-on: ubuntu-latest
@@ -86,7 +86,7 @@ jobs:
             echo "WP_ENV_CORE=WordPress/WordPress#${version}" >> "$GITHUB_ENV"
           fi
           echo "WP_ENV_PHP_VERSION=${{ matrix.php }}" >> "$GITHUB_ENV"
-      - name: Install, configure, update hook, badge, Plugin Check, uninstall
+      - name: Install under WP_DEBUG, configure, update hook, badge, Plugin Check, uninstall
         run: bash tests/integration/run.sh
 
   build:
@@ -100,3 +100,15 @@ jobs:
           name: pathly-plugin
           path: dist/pathly.zip
           retention-days: 14
+
+  # Every released version (manifest and vX.Y.Z tags) has its CHANGELOG.md section.
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh

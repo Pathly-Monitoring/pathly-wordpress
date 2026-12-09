@@ -56,7 +56,7 @@ bash bin/build.sh           # dist/pathly.zip
 
 The integration environment answers the Pathly API with `tests/integration/pathly-api-mock.php` (constant `PATHLY_API_MOCK` in `.wp-env.json`). To try the plugin against the real API, set `PATHLY_API_MOCK` to `false` in a `.wp-env.override.json`.
 
-Translations: `languages/pathly.pot` is generated with `wp i18n make-pot`. French strings live in `bin/i18n/fr_FR.json`, and `node bin/make-po.js fr_FR` writes the `.po` file.
+Translations: the plugin ships no translation file and does not call `load_plugin_textdomain()`; WordPress loads the language packs of translate.wordpress.org. `translations/pathly.pot` is generated with `wp i18n make-pot`, French strings live in `bin/i18n/fr_FR.json`, and `node bin/make-po.js fr_FR` writes `translations/pathly-fr_FR.po`, to import into translate.wordpress.org. The `translations/` folder is not part of the plugin archive.
 
 Releases: [release-please](https://github.com/googleapis/release-please) keeps a release PR up to date, and `bin/sync-version.js` copies the version into the plugin header, the readme and the block. Publishing a GitHub release deploys to WordPress.org once the `WPORG_DEPLOY` variable is set.
 
