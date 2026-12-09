@@ -14,7 +14,7 @@ class PluginTest extends TestCase {
 	public function test_boot_on_the_front_end_does_not_load_the_admin() {
 		Functions\when( 'is_admin' )->justReturn( false );
 		\Pathly_Plugin::boot();
-		$this->assertFalse( has_action( 'init', array( 'Pathly_Plugin', 'load_textdomain' ) ) );
+		$this->assertFalse( method_exists( 'Pathly_Plugin', 'load_textdomain' ) );
 		$this->assertNotFalse( has_action( 'init', array( 'Pathly_Badge', 'register' ) ) );
 		$this->assertNotFalse( has_action( 'upgrader_process_complete', array( 'Pathly_Replay', 'on_upgrade' ) ) );
 		$this->assertNotFalse( has_action( 'pathly_replay_flow', array( 'Pathly_Replay', 'run' ) ) );
