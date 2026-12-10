@@ -1,5 +1,9 @@
 # Pathly for WordPress and WooCommerce
 
+[![Checkout verified by Pathly](https://pathlyhq.com/api/v1/badge/pathlyhq.com.svg)](https://pathlyhq.com/en?src=badge&utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-wordpress)
+
+**See also:** [AttackScout](https://attackscout.com/?utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-wordpress), a free external security audit of any website.
+
 [Français](README.fr.md)
 
 WordPress plugin for [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-wordpress). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
