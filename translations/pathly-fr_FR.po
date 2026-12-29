@@ -292,3 +292,15 @@ msgstr "https://pathlyhq.com/fr/cms-modules"
 
 msgid "https://pathlyhq.com/"
 msgstr "https://pathlyhq.com/fr/"
+
+msgid "Pathly did not find what this page asked for. Check that the site is added in Pathly and that the key is still active."
+msgstr "Pathly n'a pas trouvé ce que cette page demandait. Vérifiez que le site est ajouté dans Pathly et que la clé est toujours active."
+
+msgid "Pathly does not know this site address, so your update was not reported. Check that the site is added in Pathly."
+msgstr "Pathly ne connaît pas encore l'adresse de ce site, votre mise à jour n'a donc pas été signalée. Vérifiez que le site est ajouté dans Pathly."
+
+msgid "Pathly answered, but without a usable verification tag. Try again in a minute."
+msgstr "Pathly a répondu, mais sans balise de vérification utilisable. Réessayez dans une minute."
+
+msgid "Pathly does not know this site address yet, so the verification tag could not be placed. Check the address of your site in Settings, General, then connect again."
+msgstr "Pathly ne connaît pas encore l'adresse de ce site, la balise de vérification n'a donc pas pu être posée. Vérifiez l'adresse de votre site dans Réglages, Général, puis reconnectez-vous."
