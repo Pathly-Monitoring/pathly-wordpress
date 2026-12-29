@@ -3,7 +3,7 @@
  * Plugin Name:       Pathly, the AI testing agent
  * Plugin URI:        https://pathlyhq.com/en/cms-modules
  * Description:       Pathly, the AI testing agent: connects your site to Pathly, which tests your cart, contact form or login after each update and shows the result on your dashboard.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Pathly
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PATHLY_VERSION', '0.3.0' );
+define( 'PATHLY_VERSION', '0.4.0' );
 define( 'PATHLY_FILE', __FILE__ );
 define( 'PATHLY_DIR', __DIR__ );
 
