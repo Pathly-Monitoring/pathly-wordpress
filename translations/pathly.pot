@@ -60,7 +60,7 @@ msgid "Connect your site to Pathly first."
 msgstr ""
 
 #: includes/class-pathly-admin.php:227
-msgid "Lumi is exploring your site. It takes one to three minutes."
+msgid "Pathly is exploring your site. It takes one to three minutes."
 msgstr ""
 
 #: includes/class-pathly-admin.php:237
@@ -98,7 +98,7 @@ msgid "Disconnect"
 msgstr ""
 
 #: includes/class-pathly-admin.php:325
-msgid "No account yet? The Solo plan is free, without a card."
+msgid "No account yet? the 14-day trial needs no card."
 msgstr ""
 
 #: includes/class-pathly-admin.php:325
@@ -132,7 +132,7 @@ msgid "Last replay could not start: %s"
 msgstr ""
 
 #: includes/class-pathly-admin.php:351
-msgid "Lumi, the Pathly assistant, reads your site and prepares a Flow. It replays each proposal once before showing it. It pays nothing, sends no form and only types test values. You validate the Flow."
+msgid "Pathly, the AI test agent, reads your site and prepares a Flow. It replays each proposal once before showing it. It pays nothing, sends no form and only types test values. You validate the Flow."
 msgstr ""
 
 #: includes/class-pathly-admin.php:352
@@ -140,15 +140,15 @@ msgid "A Flow on a shop adds a product to a test cart at each run. Abandoned car
 msgstr ""
 
 #: includes/class-pathly-admin.php:363
-msgid "Ask Lumi to prepare the Flow"
+msgid "Ask Pathly to prepare the Flow"
 msgstr ""
 
 #: includes/class-pathly-admin.php:368
-msgid "Lumi is exploring your site. This page refreshes by itself."
+msgid "Pathly is exploring your site. This page refreshes by itself."
 msgstr ""
 
 #: includes/class-pathly-admin.php:372
-msgid "Lumi found no Flow it could replay on this site. You can record one in Pathly."
+msgid "Pathly found no Flow it could replay on this site. You can record one in Pathly."
 msgstr ""
 
 #: includes/class-pathly-admin.php:378
@@ -268,7 +268,7 @@ msgid "Runs"
 msgstr ""
 
 #: includes/class-pathly-dashboard.php:238
-msgid "Lumi trials today"
+msgid "Pathly trials today"
 msgstr ""
 
 #: includes/class-pathly-dashboard.php:239
@@ -290,11 +290,11 @@ msgid "See plans"
 msgstr ""
 
 #: includes/class-pathly-flow.php:98
-msgid "Lumi has used all its trials for today on your plan. Try again tomorrow."
+msgid "Pathly has used all its trials for today on your plan. Try again tomorrow."
 msgstr ""
 
 #: includes/class-pathly-flow.php:100
-msgid "Lumi is very busy right now. Try again in a minute."
+msgid "Pathly is very busy right now. Try again in a minute."
 msgstr ""
 
 #: includes/class-pathly-flow.php:103
@@ -302,11 +302,11 @@ msgid "Pathly cannot reach this site from the internet. A site in maintenance mo
 msgstr ""
 
 #: includes/class-pathly-flow.php:105
-msgid "Lumi is not available right now. You can create the Flow in Pathly."
+msgid "Pathly is not available right now. You can create the Flow in Pathly."
 msgstr ""
 
 #: includes/class-pathly-flow.php:159
-msgid "Ask Lumi to prepare the Flow first."
+msgid "Ask Pathly to prepare the Flow first."
 msgstr ""
 
 #: includes/class-pathly-http.php:83

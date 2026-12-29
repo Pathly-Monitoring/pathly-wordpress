@@ -38,6 +38,7 @@ class AdminTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->mock = $this->api();
+		$this->mock->shouldReceive( 'ownership_proof' )->byDefault()->andThrow( new \Pathly_Api_Error( 'Not found', 404 ) );
 		$_POST      = array();
 		Functions\when( 'home_url' )->justReturn( self::SITE );
 		Functions\when( 'admin_url' )->alias(
@@ -176,10 +177,44 @@ class AdminTest extends TestCase {
 		$this->mock->shouldReceive( 'create_scenario' )->andReturn( array( 'id' => 'p1' ) );
 
 		$this->admin()->handle( 'connect' );
-		$this->assertSame( array( 'sp_live_0123456789abcdef' ), $this->keys );
+		$this->assertSame( array( 'sp_live_0123456789abcdef', 'sp_live_0123456789abcdef' ), $this->keys );
 		$this->assertSame( 'sp_live_0123456789abcdef', \Pathly_Key_Store::get() );
 		$this->assertSame( 'p1', \Pathly_State::get( 'ping_id' ) );
 		$this->assertSame( 'success', $this->notice()['type'] );
+	}
+
+	public function test_connect_saves_the_verification_tag() {
+		$_POST['pathly_api_key'] = 'sp_live_0123456789abcdef';
+		$this->mock->shouldReceive( 'list_scenarios' )->andReturn( array( 'items' => array() ) );
+		$this->mock->shouldReceive( 'create_scenario' )->andReturn( array( 'id' => 'p1' ) );
+		$this->mock->shouldReceive( 'ownership_proof' )->once()->andReturn(
+			array(
+				'metaTag'   => '<meta name="pathly-verification" content="abcDEF0123456789_-xyz">',
+				'metaValue' => 'abcDEF0123456789_-xyz',
+			)
+		);
+
+		$this->admin()->handle( 'connect' );
+		$this->assertSame( 'abcDEF0123456789_-xyz', \Pathly_Proof::tag()['content'] );
+	}
+
+	public function test_deploy_button_sends_the_signal() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'deploy_signal' )->once()->with( self::SITE, 'manual' )->andReturn( array() );
+		$this->admin()->handle( 'deploy' );
+		$this->assertSame( 'success', $this->notice()['type'] );
+	}
+
+	public function test_deploy_button_when_pathly_cannot_take_it() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'deploy_signal' )->once()->andThrow( new \Pathly_Api_Error( 'Not found', 404 ) );
+		$this->admin()->handle( 'deploy' );
+		$this->assertSame( 'error', $this->notice()['type'] );
+	}
+
+	public function test_deploy_needs_a_key() {
+		$this->admin()->handle( 'deploy' );
+		$this->assertSame( 'error', $this->notice()['type'] );
 	}
 
 	public function test_connect_again_with_the_saved_key() {
@@ -187,7 +222,7 @@ class AdminTest extends TestCase {
 		$this->mock->shouldReceive( 'list_scenarios' )->andReturn( array( 'items' => array() ) );
 		$this->mock->shouldReceive( 'create_scenario' )->andReturn( array( 'id' => 'p1' ) );
 		$this->admin()->handle( 'connect' );
-		$this->assertSame( array( 'sp_test_0123456789abcdef' ), $this->keys );
+		$this->assertSame( array( 'sp_test_0123456789abcdef', 'sp_test_0123456789abcdef' ), $this->keys );
 	}
 
 	public function test_connect_refuses_a_bad_format_without_calling_pathly() {
@@ -216,7 +251,7 @@ class AdminTest extends TestCase {
 	public function test_disconnect_forgets_everything() {
 		$this->with_key();
 		\Pathly_State::update( array( 'ping_id' => 'p1' ) );
-		Functions\expect( 'wp_clear_scheduled_hook' )->once();
+		Functions\expect( 'wp_clear_scheduled_hook' )->twice();
 		$this->admin()->handle( 'disconnect' );
 		$this->assertFalse( \Pathly_Key_Store::has() );
 		$this->assertSame( array(), \Pathly_State::all() );
@@ -273,7 +308,7 @@ class AdminTest extends TestCase {
 		$this->assertStringContainsString( 'ref=wordpress', $html );
 		$this->assertStringContainsString( 'legal/cgu', $html );
 		$this->assertStringContainsString( 'legal/privacy', $html );
-		$this->assertStringNotContainsString( 'Ask Lumi', $html );
+		$this->assertStringNotContainsString( 'Ask Pathly', $html );
 		$this->assertArrayNotHasKey( 'transient_pathly_notice_7', $this->options );
 	}
 
@@ -289,7 +324,7 @@ class AdminTest extends TestCase {
 		$this->assertStringContainsString( 'sp_••••••••cdef', $html );
 		$this->assertStringContainsString( 'notice-success', $html );
 		$this->assertStringContainsString( 'every five minutes', $html );
-		$this->assertStringContainsString( 'Ask Lumi to prepare the Flow', $html );
+		$this->assertStringContainsString( 'Ask Pathly to prepare the Flow', $html );
 		$this->assertStringContainsString( 'test@example.com', $html );
 		$this->assertStringContainsString( 'Turn the badge on', $html );
 	}
@@ -343,7 +378,7 @@ class AdminTest extends TestCase {
 		$this->mock->shouldReceive( 'assistant_trial' )->andThrow( new \Pathly_Api_Error( 'Essai introuvable', 404 ) );
 		$html = $this->capture( array( $this->admin(), 'render' ) );
 		$this->assertStringContainsString( 'Essai introuvable', $html );
-		$this->assertStringContainsString( 'Ask Lumi to prepare the Flow', $html );
+		$this->assertStringContainsString( 'Ask Pathly to prepare the Flow', $html );
 	}
 
 	public function test_render_saved_flow_with_replay_error_and_badge_on() {

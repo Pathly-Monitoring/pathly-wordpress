@@ -21,12 +21,25 @@ class DashboardTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->mock = $this->api();
+		$this->mock->shouldReceive( 'proposals' )->byDefault()->andReturn( array( 'items' => array( array( 'id' => 'x1' ), array( 'id' => 'x2' ) ) ) );
+		Functions\when( 'home_url' )->justReturn( 'https://shop.example/' );
+		Functions\when( 'get_page_by_path' )->justReturn( null );
 		Functions\when( 'admin_url' )->alias(
 			static function ( $path ) {
 				return 'https://shop.example/wp-admin/' . $path;
 			}
 		);
 		Functions\when( 'wp_date' )->justReturn( '02/11/2026 10:00' );
+		Functions\when( 'wp_nonce_field' )->alias(
+			static function ( $action ) {
+				echo '<input type="hidden" name="_wpnonce" data-action="' . $action . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		);
+		Functions\when( 'submit_button' )->alias(
+			static function ( $text ) {
+				echo '<button>' . $text . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		);
 	}
 
 	private function box() {
@@ -47,6 +60,37 @@ class DashboardTest extends TestCase {
 		Functions\expect( 'wp_add_dashboard_widget' )->once()->with( 'pathly_dashboard', 'Pathly', \Mockery::type( 'array' ) );
 		$this->box()->register();
 		$this->addToAssertionCount( 1 );
+	}
+
+	/**
+	 * @dataProvider headlines
+	 *
+	 * @param string $ping     Status of the Ping.
+	 * @param string $flow     Status of the Flow.
+	 * @param string $goal     Goal of the Flow.
+	 * @param string $expected Sentence.
+	 */
+	public function test_headline( $ping, $flow, $goal, $expected ) {
+		list( $text ) = \Pathly_Dashboard::headline(
+			array(
+				'ping' => $ping,
+				'flow' => $flow,
+			),
+			$goal
+		);
+		$this->assertSame( $expected, $text );
+	}
+
+	public function headlines() {
+		return array(
+			'all good'         => array( 'ok', 'ok', 'cart', 'All good' ),
+			'cart'             => array( 'ok', 'fail', 'cart', '1 problem on your cart' ),
+			'two problems'     => array( 'fail', 'error', 'cart', '2 problems on your cart' ),
+			'contact'          => array( 'ok', 'fail', 'contact', '1 problem on your contact form' ),
+			'unknown goal'     => array( 'ok', 'fail', 'x', '1 problem on your cart' ),
+			'nothing run yet'  => array( '', '', 'cart', 'Waiting for the first tests' ),
+			'not set up'       => array( null, null, 'cart', 'Waiting for the first tests' ),
+		);
 	}
 
 	public function test_without_key_invites_to_connect_without_any_call() {
@@ -116,6 +160,9 @@ class DashboardTest extends TestCase {
 		$this->assertStringContainsString( 'pathly-pill--ok', $html );
 		$this->assertStringContainsString( 'pathly-pill--fail', $html );
 		$this->assertStringContainsString( 'Last Flow failure: 02/11/2026 10:00', $html );
+		$this->assertStringContainsString( '1 problem on your login', $html );
+		$this->assertStringContainsString( '1 test passed · 2 proposals', $html );
+		$this->assertStringContainsString( 'pathly_deploy', $html );
 		$this->assertStringContainsString( 'introuvable', $html );
 		$this->assertStringContainsString( 'https://storage.example/shot.png?sig=1', $html );
 		$this->assertStringContainsString( 'Plan: Pro', $html );
@@ -204,7 +251,37 @@ class DashboardTest extends TestCase {
 		$data = $this->box()->data( 'k' );
 		$this->assertNull( $data['failure'] );
 		$this->assertNull( $data['account'] );
+		$this->assertStringContainsString( 'did not find', $data['error'] );
+	}
+
+	public function test_proposals_are_asked_for_the_site() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'account' )->andReturn( array() );
+		$this->mock->shouldReceive( 'proposals' )->with( 'https://shop.example/' )->once()->andReturn( array( 'items' => array( array( 'id' => 'x1' ) ) ) );
+
+		$this->assertSame( 1, $this->box()->data( 'k' )['proposals'] );
+	}
+
+	public function test_missing_proposals_for_a_space_key_are_no_permanent_warning() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'account' )->andReturn( array() );
+		$this->mock->shouldReceive( 'proposals' )->andThrow( new \Pathly_Api_Error( 'Ressource introuvable', 404 ) );
+
+		$data = $this->box()->data( 'k' );
+		$this->assertNull( $data['proposals'] );
 		$this->assertSame( '', $data['error'] );
+
+		$html = $this->capture( array( $this->box(), 'render' ) );
+		$this->assertStringNotContainsString( 'pathly-error', $html );
+		$this->assertStringNotContainsString( 'proposal', $html );
+	}
+
+	public function test_other_proposals_failures_are_still_shown() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'account' )->andReturn( array() );
+		$this->mock->shouldReceive( 'proposals' )->andThrow( new \Pathly_Api_Error( 'Panne chez Pathly', 500 ) );
+
+		$this->assertSame( 'Panne chez Pathly', $this->box()->data( 'k' )['error'] );
 	}
 
 	public function test_first_error_is_shown() {
@@ -224,7 +301,7 @@ class DashboardTest extends TestCase {
 		Functions\when( 'is_wp_error' )->justReturn( false );
 		Functions\when( 'wp_remote_retrieve_response_code' )->justReturn( 404 );
 		Functions\when( 'wp_remote_retrieve_body' )->justReturn( '' );
-		Functions\expect( 'wp_remote_request' )->once()->andReturn( array() );
+		Functions\expect( 'wp_remote_request' )->twice()->andReturn( array() );
 
 		$data = ( new \Pathly_Dashboard() )->data( 'sp_key' );
 		$this->assertNull( $data['account'] );

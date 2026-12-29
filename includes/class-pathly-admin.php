@@ -14,7 +14,7 @@ class Pathly_Admin {
 
 	const PAGE = 'pathly';
 
-	const ACTIONS = array( 'connect', 'disconnect', 'flow_start', 'flow_save', 'flow_cancel', 'badge' );
+	const ACTIONS = array( 'connect', 'disconnect', 'flow_start', 'flow_save', 'flow_cancel', 'badge', 'deploy' );
 
 	/**
 	 * API factory, replaced in tests.
@@ -199,6 +199,7 @@ class Pathly_Admin {
 			throw $e;
 		}
 		Pathly_Key_Store::save( $key );
+		Pathly_Proof::sync( $this->api( $key ) );
 		$this->notice( 'success', __( 'Connected. Pathly now pings your home page every five minutes.', 'pathly' ) );
 	}
 
@@ -211,6 +212,7 @@ class Pathly_Admin {
 		Pathly_Key_Store::clear();
 		Pathly_State::clear();
 		Pathly_Replay::unschedule();
+		Pathly_Deploy_Signal::unschedule();
 		$this->notice( 'success', __( 'Disconnected. Your Ping and Flow are still in your Pathly account.', 'pathly' ) );
 	}
 
@@ -229,13 +231,13 @@ class Pathly_Admin {
 	}
 
 	/**
-	 * Asks Lumi to prepare the Flow.
+	 * Asks Pathly to prepare the Flow.
 	 *
 	 * @return void
 	 */
 	private function do_flow_start() {
 		( new Pathly_Flow( $this->api( $this->key() ) ) )->start( self::site_url() );
-		$this->notice( 'success', __( 'Lumi is exploring your site. It takes one to three minutes.', 'pathly' ) );
+		$this->notice( 'success', __( 'Pathly is exploring your site. It takes one to three minutes.', 'pathly' ) );
 	}
 
 	/**
@@ -249,7 +251,7 @@ class Pathly_Admin {
 	}
 
 	/**
-	 * Drops the current Lumi trial.
+	 * Drops the current Pathly trial.
 	 *
 	 * @return void
 	 */
@@ -274,6 +276,20 @@ class Pathly_Admin {
 	}
 
 	/**
+	 * "I just updated my site": sends the signal at once.
+	 *
+	 * @return void
+	 */
+	private function do_deploy() {
+		if ( Pathly_Deploy_Signal::send( 'manual', $this->api( $this->key() ) ) ) {
+			$this->notice( 'success', __( 'Thank you. Pathly replays your tests now and tells you if something broke.', 'pathly' ) );
+		} else {
+			$reason = (string) Pathly_State::get( 'deploy_error', '' );
+			$this->notice( 'error', __( 'Pathly could not take the signal yet. Your tests still run on schedule.', 'pathly' ) . ( '' === $reason ? '' : ' ' . $reason ) );
+		}
+	}
+
+	/**
 	 * Opening tag of a form posting to admin-post.php, with its nonce.
 	 *
 	 * @param string $action Action name.
@@ -283,6 +299,17 @@ class Pathly_Admin {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( 'pathly_' . $action ) . '">';
 		wp_nonce_field( 'pathly_' . $action );
+	}
+
+	/**
+	 * Button "I just updated my site", in its own form with its nonce.
+	 *
+	 * @return void
+	 */
+	public static function deploy_form() {
+		self::form_open( 'deploy' );
+		submit_button( __( 'I just updated my site', 'pathly' ), 'secondary', 'submit', false );
+		echo '</form>';
 	}
 
 	/**
@@ -328,12 +355,19 @@ class Pathly_Admin {
 			if ( '' !== (string) Pathly_State::get( 'ping_id', '' ) ) {
 				echo '<p>' . esc_html__( 'Ping: your home page is checked every five minutes.', 'pathly' ) . '</p>';
 			}
+			$proof = Pathly_Proof::tag();
+			if ( null !== $proof ) {
+				echo '<p>' . esc_html__( 'Ownership proof: the verification tag of Pathly is in the head of your site.', 'pathly' ) . '</p>';
+			} elseif ( '' !== (string) Pathly_State::get( 'proof_error', '' ) ) {
+				echo '<p class="pathly-error">' . esc_html( (string) Pathly_State::get( 'proof_error', '' ) ) . '</p>';
+			}
+			self::deploy_form();
 			self::form_open( 'disconnect' );
 			submit_button( __( 'Disconnect', 'pathly' ), 'secondary', 'submit', false );
 			echo '</form>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'No account yet? The Solo plan is free, without a card.', 'pathly' ) . ' <a class="button" href="' . esc_url( Pathly_Links::signup() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create a free account', 'pathly' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'No account yet? Start the 14-day trial.', 'pathly' ) . ' <a class="button" href="' . esc_url( Pathly_Links::signup() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create an account', 'pathly' ) . '</a></p>';
 		self::form_open( 'connect' );
 		echo '<p><label for="pathly_api_key">' . esc_html__( 'Pathly API key', 'pathly' ) . '</label><br>';
 		echo '<input type="password" id="pathly_api_key" name="pathly_api_key" class="regular-text" autocomplete="off" spellcheck="false" placeholder="sp_…"></p>';
@@ -343,7 +377,7 @@ class Pathly_Admin {
 	}
 
 	/**
-	 * Flow block: Lumi trial, proposals, saved Flow.
+	 * Flow block: Pathly trial, proposals, saved Flow.
 	 *
 	 * @param string $key Saved key.
 	 * @return void
@@ -359,7 +393,7 @@ class Pathly_Admin {
 			}
 			return;
 		}
-		echo '<p>' . esc_html__( 'Lumi, the Pathly assistant, reads your site and prepares a Flow. It replays each proposal once before showing it. It pays nothing, sends no form and only types test values. You validate the Flow.', 'pathly' ) . '</p>';
+		echo '<p>' . esc_html__( 'Pathly reads your site and prepares a Flow. It replays each proposal once before showing it. It pays nothing, sends no form and only types test values. You validate the Flow.', 'pathly' ) . '</p>';
 		echo '<p class="description">' . esc_html__( 'A Flow on a shop adds a product to a test cart at each run. Abandoned cart tools may count these carts or send reminders for them: exclude test@example.com and the Pathly Test name from them.', 'pathly' ) . '</p>';
 
 		try {
@@ -371,16 +405,16 @@ class Pathly_Admin {
 
 		if ( null === $trial ) {
 			self::form_open( 'flow_start' );
-			submit_button( __( 'Ask Lumi to prepare the Flow', 'pathly' ), 'primary', 'submit', false );
+			submit_button( __( 'Ask Pathly to prepare the Flow', 'pathly' ), 'primary', 'submit', false );
 			echo '</form>';
 			return;
 		}
 		if ( 'pending' === $trial['status'] ) {
-			echo '<p class="pathly-pending" data-pathly-refresh="10">' . esc_html__( 'Lumi is exploring your site. This page refreshes by itself.', 'pathly' ) . '</p>';
+			echo '<p class="pathly-pending" data-pathly-refresh="10">' . esc_html__( 'Pathly is exploring your site. This page refreshes by itself.', 'pathly' ) . '</p>';
 			return;
 		}
 		if ( array() === $trial['proposals'] ) {
-			echo '<p>' . esc_html__( 'Lumi found no Flow it could replay on this site. You can record one in Pathly.', 'pathly' ) . '</p>';
+			echo '<p>' . esc_html__( 'Pathly found no Flow it could replay on this site. You can record one in Pathly.', 'pathly' ) . '</p>';
 		}
 		foreach ( $trial['proposals'] as $proposal ) {
 			$this->render_proposal( $proposal );
@@ -393,7 +427,7 @@ class Pathly_Admin {
 	/**
 	 * One proposal with its « Validate » button.
 	 *
-	 * @param array $proposal Proposal sent by Lumi.
+	 * @param array $proposal Proposal sent by Pathly.
 	 * @return void
 	 */
 	private function render_proposal( $proposal ) {

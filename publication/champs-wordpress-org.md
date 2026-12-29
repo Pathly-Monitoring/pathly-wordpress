@@ -18,7 +18,7 @@ Si la page ne propose plus d'envoyer une nouvelle version (revue commencée), ne
 
 | Élément de la fiche | Valeur |
 |---|---|
-| Nom | Pathly – Uptime and Checkout Monitoring |
+| Nom | Pathly, the AI testing agent |
 | Contributeur | `pathly` (doit être le nom du compte WordPress.org) |
 | Étiquettes (5 au plus) | uptime, monitoring, woocommerce, checkout, status page |
 | Requires at least / Tested up to / Requires PHP | 6.4 / 7.2 (dernière version : 7.2 au 09/12/2026) / 7.4 |

@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests of Pathly_Flow: Lumi trial, proposals and saved Flow.
+ * Tests of Pathly_Flow: Pathly trial, proposals and saved Flow.
  *
  * @package Pathly
  */

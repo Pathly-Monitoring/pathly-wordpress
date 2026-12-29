@@ -50,6 +50,14 @@ add_filter(
 		}
 
 		$route = $method . ' ' . strtok( $path, '?' );
+		// A key limited to one Space: the proposals of a site belong to the whole organization, so 404.
+		if ( 'Bearer sp_space_0123456789abcdef' === $auth && preg_match( '#^/v1/sites/[^/]+/proposals$#', strtok( $path, '?' ) ) ) {
+			return $reply( 404, array( 'error' => 'Ressource introuvable' ) );
+		}
+		// Real routes of the API (v0.7.2.5 and 0.7.3): everything under `/v1/sites/{site}/`.
+		if ( preg_match( '#^/v1/sites/[^/]+/(deployed|ownership-proof|proposals)$#', strtok( $path, '?' ), $site_route ) ) {
+			$route = $method . ' /v1/sites/{site}/' . $site_route[1];
+		}
 		switch ( $route ) {
 			case 'GET /v1/scenarios':
 				return $reply( 200, array( 'items' => array() ) );
@@ -89,6 +97,20 @@ add_filter(
 						),
 					)
 				);
+			case 'GET /v1/sites/{site}/ownership-proof':
+				return $reply(
+					200,
+					array(
+						'site'      => 'wordpress.test',
+						'verified'  => false,
+						'metaTag'   => '<meta name="pathly-verification" content="mockTokenAbcDef0123456789">',
+						'metaValue' => 'mockTokenAbcDef0123456789',
+					)
+				);
+			case 'POST /v1/sites/{site}/deployed':
+				return $reply( 202, array( 'queued' => true ) );
+			case 'GET /v1/sites/{site}/proposals':
+				return $reply( 200, array( 'site' => 'wordpress.test', 'proposals' => array(), 'items' => array() ) );
 			case 'POST /v1/flow-assistant/detect':
 				return $reply( 200, array( 'available' => true, 'siteKind' => 'woocommerce' ) );
 			case 'POST /v1/flow-assistant/trials':

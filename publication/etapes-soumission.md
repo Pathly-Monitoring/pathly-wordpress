@@ -13,7 +13,7 @@ Frais : **0 €**. Pas de commission. L'annuaire WordPress.org est gratuit.
 ## Avant d'envoyer la 0.2.1
 
 1. Les API de #662 sont en production (`/v1/account`, `/v1/flow-assistant/*` par clé, `/v1/status-pages`, `screenshotUrl` dans `/v1/runs/{id}`). Sans elles, le relecteur verrait des erreurs en essayant l'extension.
-2. Vérifier à la main, sur un WordPress en ligne, avec une vraie clé de production limitée à un Espace : connexion, Ping créé, Lumi, encart, badge. Un site wp-env sur `localhost` n'est pas joignable par Pathly : le Ping et Lumi y répondent « site injoignable ».
+2. Vérifier à la main, sur un WordPress en ligne, avec une vraie clé de production limitée à un Espace : connexion, Ping créé, Pathly, encart, badge. Un site wp-env sur `localhost` n'est pas joignable par Pathly : le Ping et Pathly y répondent « site injoignable ».
 3. Archive : `C:\exploit\soumissions-modules\wordpress-pathly-0.2.1.zip`. Elle est identique à ce que produira la PR de version de release-please (0.2.1) une fois la branche `feat/0.4.3-marketplaces` fusionnée.
 
 ## Revue

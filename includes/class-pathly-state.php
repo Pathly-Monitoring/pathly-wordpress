@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One non-autoloaded option holding identifiers only: Ping, Flow, Lumi trial,
+ * One non-autoloaded option holding identifiers only: Ping, Flow, Pathly trial,
  * status page and badge settings. No personal data.
  */
 class Pathly_State {
