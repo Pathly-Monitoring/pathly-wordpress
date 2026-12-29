@@ -132,4 +132,24 @@ class ProofTest extends TestCase {
 		\Pathly_State::update( array( 'proof' => array( 'content' => self::TOKEN ) ) );
 		$this->assertSame( '', $this->capture( array( 'Pathly_Proof', 'print_tag' ) ) );
 	}
+
+	public function test_tag_without_a_name_keeps_the_default_name() {
+		$tag = \Pathly_Proof::sanitize(
+			array(
+				'metaTag'   => '<meta content="' . self::TOKEN . '">',
+				'metaValue' => self::TOKEN,
+			)
+		);
+		$this->assertSame( 'pathly-verification', $tag['name'] );
+	}
+
+	public function test_the_name_of_the_tag_given_by_pathly_is_used() {
+		$tag = \Pathly_Proof::sanitize(
+			array(
+				'metaTag'   => '<meta name="pathly-check" content="' . self::TOKEN . '">',
+				'metaValue' => self::TOKEN,
+			)
+		);
+		$this->assertSame( 'pathly-check', $tag['name'] );
+	}
 }

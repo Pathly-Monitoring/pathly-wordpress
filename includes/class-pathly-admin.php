@@ -285,7 +285,7 @@ class Pathly_Admin {
 			$this->notice( 'success', __( 'Thank you. Pathly replays your tests now and tells you if something broke.', 'pathly' ) );
 		} else {
 			$reason = (string) Pathly_State::get( 'deploy_error', '' );
-			$this->notice( 'error', __( 'Pathly could not take the signal yet. Your tests still run on schedule.', 'pathly' ) . ( '' === $reason ? '' : ' ' . $reason ) );
+			$this->notice( 'error', trim( __( 'Pathly could not take the signal yet. Your tests still run on schedule.', 'pathly' ) . ' ' . $reason ) );
 		}
 	}
 

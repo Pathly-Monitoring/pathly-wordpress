@@ -329,6 +329,18 @@ class AdminTest extends TestCase {
 		$this->assertStringContainsString( 'Turn the badge on', $html );
 	}
 
+	public function test_render_connected_tells_the_state_of_the_ownership_proof() {
+		$this->with_key();
+		\Pathly_State::update( array( 'proof' => array( 'name' => 'pathly-verification', 'content' => 'abcDEF0123456789_-xyz' ) ) );
+		$html = $this->capture( array( $this->admin(), 'render' ) );
+		$this->assertStringContainsString( 'verification tag of Pathly is in the head', $html );
+
+		\Pathly_State::update( array( 'proof' => null, 'proof_error' => 'Pathly ne connait pas ce site' ) );
+		$html = $this->capture( array( $this->admin(), 'render' ) );
+		$this->assertStringContainsString( 'Pathly ne connait pas ce site', $html );
+		$this->assertStringNotContainsString( 'verification tag of Pathly is in the head', $html );
+	}
+
 	public function test_render_pending_trial_refreshes() {
 		$this->with_key();
 		\Pathly_State::update( array( 'trial_id' => 't1' ) );

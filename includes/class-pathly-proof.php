@@ -43,10 +43,13 @@ class Pathly_Proof {
 			return null;
 		}
 		$name = self::DEFAULT_NAME;
-		if ( isset( $answer['metaTag'] ) && is_string( $answer['metaTag'] ) && 1 === preg_match( '/name="([^"]*)"/', $answer['metaTag'], $found ) ) {
-			$name = $found[1];
-		} elseif ( isset( $answer['name'] ) && is_string( $answer['name'] ) ) {
+		if ( isset( $answer['name'] ) && is_string( $answer['name'] ) ) {
 			$name = $answer['name'];
+		}
+		if ( isset( $answer['metaTag'] ) && is_string( $answer['metaTag'] ) ) {
+			// The tag given by Pathly is the whole meta tag: the name it carries wins.
+			preg_match( '/name="([^"]*)"/', $answer['metaTag'], $found );
+			$name = isset( $found[1] ) ? $found[1] : $name;
 		}
 		if ( 1 !== preg_match( '/^[A-Za-z0-9_\-]{16,128}$/', $content ) || 1 !== preg_match( '/^[a-z0-9\-]{3,64}$/', $name ) ) {
 			return null;

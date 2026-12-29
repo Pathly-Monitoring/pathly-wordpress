@@ -313,4 +313,26 @@ class DashboardTest extends TestCase {
 		$this->assertSame( array( 'Failing', 'fail' ), \Pathly_Dashboard::label( 'error' ) );
 		$this->assertSame( array( 'Waiting for the first run', 'none' ), \Pathly_Dashboard::label( '' ) );
 	}
+
+	public function test_proposals_answer_without_items_counts_zero() {
+		$this->with_key();
+		$this->mock->shouldReceive( 'account' )->andReturn( array() );
+		$this->mock->shouldReceive( 'proposals' )->andReturn( array() );
+
+		$this->assertSame( 0, $this->box()->data( 'k' )['proposals'] );
+	}
+
+	public function test_render_tolerates_a_cache_without_counters() {
+		$this->with_key();
+		$this->options['transient_pathly_dashboard'] = array(
+			'ping'    => 'ok',
+			'flow'    => 'ok',
+			'failure' => null,
+			'account' => null,
+			'error'   => '',
+		);
+		$html = $this->capture( array( $this->box(), 'render' ) );
+		$this->assertStringContainsString( '0 tests passed', $html );
+		$this->assertStringNotContainsString( 'proposal', $html );
+	}
 }

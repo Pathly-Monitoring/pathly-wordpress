@@ -104,4 +104,9 @@ class ApiTest extends TestCase {
 		$this->expecting( 'PATCH', '/v1/status-pages/p1', array( 'published' => false ) )->update_status_page( 'p1', array( 'published' => false ) );
 		$this->addToAssertionCount( 1 );
 	}
+
+	public function test_site_without_scheme_still_gives_its_host() {
+		$this->expecting( 'GET', '/v1/sites/shop.example/ownership-proof' )->ownership_proof( 'Shop.example/' );
+		$this->addToAssertionCount( 1 );
+	}
 }
