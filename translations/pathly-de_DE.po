@@ -1,0 +1,306 @@
+# Copyright (C) 2026 Pathly
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Pathly\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pathly\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: pathly\n"
+
+msgid "Pathly, the AI testing agent"
+msgstr "Pathly, der KI-Testagent"
+
+msgid "Pathly, the AI testing agent: connects your site to Pathly, which tests your cart, contact form or login after each update and shows the result on your dashboard."
+msgstr "Pathly, der KI-Testagent: verbindet Ihre Website mit Pathly, das nach jedem Update Ihren Warenkorb, Ihr Kontaktformular oder Ihre Anmeldung testet und das Ergebnis in Ihrem Dashboard anzeigt."
+
+msgid "Pathly"
+msgstr "Pathly"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "You are not allowed to change Pathly settings."
+msgstr "Sie dürfen die Pathly-Einstellungen nicht ändern."
+
+msgid "This is not a Pathly API key. It starts with sp_."
+msgstr "Das ist kein Pathly-API-Schlüssel. Er beginnt mit sp_."
+
+msgid "Pathly refused this key. Check that it is active and has the scopes listed below."
+msgstr "Pathly hat diesen Schlüssel abgelehnt. Prüfen Sie, ob er aktiv ist und die unten aufgeführten Scopes hat."
+
+msgid "Connected. Pathly now pings your home page every five minutes."
+msgstr "Verbunden. Pathly prüft jetzt alle fünf Minuten Ihre Startseite."
+
+msgid "Disconnected. Your Ping and Flow are still in your Pathly account."
+msgstr "Getrennt. Ihr Ping und Ihr Flow bleiben in Ihrem Pathly-Konto."
+
+msgid "Connect your site to Pathly first."
+msgstr "Verbinden Sie Ihre Website zuerst mit Pathly."
+
+msgid "Pathly is exploring your site. It takes one to three minutes."
+msgstr "Pathly erkundet Ihre Website. Das dauert ein bis drei Minuten."
+
+msgid "Flow saved. Pathly runs it now, then after each update of WordPress, a plugin or a theme."
+msgstr "Flow gespeichert. Pathly führt ihn jetzt aus und danach nach jedem Update von WordPress, eines Plugins oder eines Themes."
+
+msgid "Badge on. Add the [pathly_badge] shortcode or the Pathly badge block where you want it."
+msgstr "Badge aktiviert. Fügen Sie den Shortcode [pathly_badge] oder den Block Pathly-Badge dort ein, wo Sie ihn haben möchten."
+
+msgid "Badge off. Its status page is no longer public."
+msgstr "Badge deaktiviert. Die Statusseite ist nicht mehr öffentlich."
+
+msgid "Pathly watches the path of your visitors: a Ping checks that the site answers, a Flow walks your checkout, contact form or login in a real browser."
+msgstr "Pathly überwacht den Weg Ihrer Besucher: Ein Ping prüft, ob die Website antwortet, ein Flow geht in einem echten Browser Ihren Bestellvorgang, Ihr Kontaktformular oder Ihre Anmeldung durch."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Connected with the key %s."
+msgstr "Verbunden mit dem Schlüssel %s."
+
+msgid "Ping: your home page is checked every five minutes."
+msgstr "Ping: Ihre Startseite wird alle fünf Minuten geprüft."
+
+msgid "Disconnect"
+msgstr "Trennen"
+
+msgid "No account yet? Start the 14-day trial."
+msgstr "Noch kein Konto? Starten Sie den 14-Tage-Test."
+
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+msgid "Pathly API key"
+msgstr "Pathly-API-Schlüssel"
+
+msgid "Create it in Pathly, Settings, Integrations. Prefer a key limited to one Space, with the scopes org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read and status:write."
+msgstr "Erstellen Sie ihn in Pathly unter Einstellungen, Integrationen. Bevorzugen Sie einen auf einen Space beschränkten Schlüssel mit den Scopes org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read und status:write."
+
+msgid "Open API keys"
+msgstr "API-Schlüssel öffnen"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Your Flow is saved. Pathly replays it after each update of WordPress, a plugin or a theme."
+msgstr "Ihr Flow ist gespeichert. Pathly spielt ihn nach jedem Update von WordPress, eines Plugins oder eines Themes erneut ab."
+
+msgid "Last replay could not start: %s"
+msgstr "Die letzte Wiederholung konnte nicht starten: %s"
+
+msgid "Pathly reads your site and prepares a Flow. It replays each proposal once before showing it. It pays nothing, sends no form and only types test values. You validate the Flow."
+msgstr "Pathly liest Ihre Website und bereitet einen Flow vor. Jeden Vorschlag spielt es einmal ab, bevor es ihn zeigt. Es bezahlt nichts, sendet kein Formular ab und gibt nur Testwerte ein. Sie bestätigen den Flow."
+
+msgid "A Flow on a shop adds a product to a test cart at each run. Abandoned cart tools may count these carts or send reminders for them: exclude test@example.com and the Pathly Test name from them."
+msgstr "In einem Shop legt ein Flow bei jedem Lauf ein Produkt in einen Test-Warenkorb. Tools für abgebrochene Warenkörbe können diese Warenkörbe mitzählen oder Erinnerungen dafür senden: Schließen Sie test@example.com und den Namen Pathly Test dort aus."
+
+msgid "Ask Pathly to prepare the Flow"
+msgstr "Pathly bitten, den Flow vorzubereiten"
+
+msgid "Pathly is exploring your site. This page refreshes by itself."
+msgstr "Pathly erkundet Ihre Website. Diese Seite aktualisiert sich selbst."
+
+msgid "Pathly found no Flow it could replay on this site. You can record one in Pathly."
+msgstr "Pathly hat auf dieser Website keinen Flow gefunden, den es abspielen könnte. Sie können einen in Pathly aufzeichnen."
+
+msgid "Start again"
+msgstr "Neu starten"
+
+msgid "Add to cart, up to the payment page"
+msgstr "In den Warenkorb legen, bis zur Bezahlseite"
+
+msgid "Contact form, filled and stopped before sending"
+msgstr "Kontaktformular, ausgefüllt und vor dem Absenden gestoppt"
+
+msgid "Login"
+msgstr "Anmeldung"
+
+msgid "Other path"
+msgstr "Anderer Weg"
+
+msgid "%d step"
+msgid_plural "%d steps"
+msgstr[0] "%d Schritt"
+msgstr[1] "%d Schritte"
+
+msgid "Validate this Flow"
+msgstr "Diesen Flow bestätigen"
+
+msgid "Status badge"
+msgstr "Status-Badge"
+
+msgid "Off by default. Turned on, Pathly publishes a status page for your Ping and Flow, and the [pathly_badge] shortcode or the Pathly badge block shows its badge. The badge image is loaded from Pathly by your visitors' browsers."
+msgstr "Standardmäßig aus. Wenn aktiviert, veröffentlicht Pathly eine Statusseite für Ihren Ping und Ihren Flow, und der Shortcode [pathly_badge] oder der Block Pathly-Badge zeigt das Badge an. Das Bild des Badges wird vom Browser Ihrer Besucher von Pathly geladen."
+
+msgid "Turn the badge off"
+msgstr "Badge deaktivieren"
+
+msgid "Turn the badge on"
+msgstr "Badge aktivieren"
+
+msgid "Data sent to Pathly"
+msgstr "An Pathly gesendete Daten"
+
+msgid "Nothing is sent before you connect a key. Then the plugin sends to api.pathlyhq.com only the address of your site and the versions of WordPress and of the plugin. No customer, order or visitor data."
+msgstr "Vor dem Verbinden eines Schlüssels wird nichts gesendet. Danach sendet das Plugin nur die Adresse Ihrer Website und die Versionen von WordPress und des Plugins an api.pathlyhq.com. Keine Kunden-, Bestell- oder Besucherdaten."
+
+msgid "Terms of service"
+msgstr "Nutzungsbedingungen"
+
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+msgid "Site status, by Pathly"
+msgstr "Website-Status, von Pathly"
+
+msgid "Not set up"
+msgstr "Nicht eingerichtet"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Failing"
+msgstr "Fehlgeschlagen"
+
+msgid "Waiting for the first run"
+msgstr "Warten auf den ersten Lauf"
+
+msgid "Connect your site to Pathly to see its Ping and its Flow here."
+msgstr "Verbinden Sie Ihre Website mit Pathly, um hier Ihren Ping und Ihren Flow zu sehen."
+
+msgid "Connect to Pathly"
+msgstr "Mit Pathly verbinden"
+
+msgid "Open Pathly"
+msgstr "Pathly öffnen"
+
+msgid "Last Flow failure: %s"
+msgstr "Letzter Fehler des Flows: %s"
+
+msgid "Screenshot of the step that failed"
+msgstr "Screenshot des fehlgeschlagenen Schritts"
+
+msgid "Plan: %s"
+msgstr "Tarif: %s"
+
+msgid "Runs"
+msgstr "Läufe"
+
+msgid "Assistant trials today"
+msgstr "Agent-Tests heute"
+
+msgid "Spaces"
+msgstr "Spaces"
+
+msgid "unlimited"
+msgstr "unbegrenzt"
+
+msgid "%1$s: %2$s / %3$s"
+msgstr "%1$s: %2$s / %3$s"
+
+msgid "See plans"
+msgstr "Tarife ansehen"
+
+msgid "Pathly has used all its trials for today on your plan. Try again tomorrow."
+msgstr "Pathly hat heute alle Tests Ihres Tarifs verbraucht. Versuchen Sie es morgen erneut."
+
+msgid "Pathly is very busy right now. Try again in a minute."
+msgstr "Pathly ist gerade stark ausgelastet. Versuchen Sie es in einer Minute erneut."
+
+msgid "Pathly cannot reach this site from the internet. A site in maintenance mode, behind a password or on a local address cannot be watched."
+msgstr "Pathly erreicht diese Website nicht aus dem Internet. Eine Website im Wartungsmodus, hinter einem Passwort oder auf einer lokalen Adresse kann nicht überwacht werden."
+
+msgid "Pathly is not available right now. You can create the Flow in Pathly."
+msgstr "Pathly ist gerade nicht verfügbar. Sie können den Flow in Pathly erstellen."
+
+msgid "Ask Pathly to prepare the Flow first."
+msgstr "Bitten Sie Pathly zuerst, den Flow vorzubereiten."
+
+msgid "Pathly could not be reached. Try again in a minute."
+msgstr "Pathly ist nicht erreichbar. Versuchen Sie es in einer Minute erneut."
+
+msgid "Pathly answered with status %d."
+msgstr "Pathly hat mit Status %d geantwortet."
+
+msgid "The Pathly badge is off. Turn it on in Settings, Pathly."
+msgstr "Das Pathly-Badge ist aus. Aktivieren Sie es unter Einstellungen, Pathly."
+
+msgid "Pathly badge"
+msgstr "Pathly-Badge"
+
+msgid "Status badge of your site, by Pathly. Off until you turn it on in Settings, Pathly."
+msgstr "Status-Badge Ihrer Website, von Pathly. Aus, bis Sie es unter Einstellungen, Pathly aktivieren."
+
+msgid "status"
+msgstr "Status"
+
+msgid "uptime"
+msgstr "Verfügbarkeit"
+
+msgid "badge"
+msgstr "Badge"
+
+msgid "All good"
+msgstr "Alles in Ordnung"
+
+msgid "Waiting for the first tests"
+msgstr "Warten auf die ersten Tests"
+
+msgid "%d problem on your cart"
+msgid_plural "%d problems on your cart"
+msgstr[0] "%d Problem in Ihrem Warenkorb"
+msgstr[1] "%d Probleme in Ihrem Warenkorb"
+
+msgid "%d problem on your contact form"
+msgid_plural "%d problems on your contact form"
+msgstr[0] "%d Problem in Ihrem Kontaktformular"
+msgstr[1] "%d Probleme in Ihrem Kontaktformular"
+
+msgid "%d problem on your login"
+msgid_plural "%d problems on your login"
+msgstr[0] "%d Problem bei Ihrer Anmeldung"
+msgstr[1] "%d Probleme bei Ihrer Anmeldung"
+
+msgid "%d test passed"
+msgid_plural "%d tests passed"
+msgstr[0] "%d Test bestanden"
+msgstr[1] "%d Tests bestanden"
+
+msgid "%d proposal"
+msgid_plural "%d proposals"
+msgstr[0] "%d Vorschlag"
+msgstr[1] "%d Vorschläge"
+
+msgid "I just updated my site"
+msgstr "Ich habe meine Website gerade aktualisiert"
+
+msgid "Thank you. Pathly replays your tests now and tells you if something broke."
+msgstr "Danke. Pathly spielt Ihre Tests jetzt erneut ab und meldet sich, wenn etwas kaputtgegangen ist."
+
+msgid "Pathly could not take the signal yet. Your tests still run on schedule."
+msgstr "Pathly konnte das Signal noch nicht annehmen. Ihre Tests laufen weiterhin planmäßig."
+
+msgid "Ownership proof: the verification tag of Pathly is in the head of your site."
+msgstr "Eigentumsnachweis: Das Verifizierungs-Tag von Pathly steht im Head Ihrer Website."
+
+msgid "https://pathlyhq.com/en/cms-modules"
+msgstr "https://pathlyhq.com/de/cms-modules"
+
+msgid "https://pathlyhq.com/"
+msgstr "https://pathlyhq.com/de/"
+
+msgid "Pathly did not find what this page asked for. Check that the site is added in Pathly and that the key is still active."
+msgstr "Pathly hat nicht gefunden, was diese Seite angefragt hat. Prüfen Sie, ob die Website in Pathly hinzugefügt ist und der Schlüssel noch aktiv ist."
+
+msgid "Pathly does not know this site address, so your update was not reported. Check that the site is added in Pathly."
+msgstr "Pathly kennt die Adresse dieser Website noch nicht, Ihre Aktualisierung wurde daher nicht gemeldet. Prüfen Sie, ob die Website in Pathly hinzugefügt ist."
+
+msgid "Pathly answered, but without a usable verification tag. Try again in a minute."
+msgstr "Pathly hat geantwortet, aber ohne brauchbares Bestätigungs-Tag. Versuchen Sie es in einer Minute erneut."
+
+msgid "Pathly does not know this site address yet, so the verification tag could not be placed. Check the address of your site in Settings, General, then connect again."
+msgstr "Pathly kennt die Adresse dieser Website noch nicht, daher konnte das Bestätigungs-Tag nicht gesetzt werden. Prüfen Sie die Adresse Ihrer Website unter Einstellungen, Allgemein, und verbinden Sie sich erneut."

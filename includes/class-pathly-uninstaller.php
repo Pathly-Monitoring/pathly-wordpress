@@ -23,6 +23,7 @@ class Pathly_Uninstaller {
 		Pathly_State::clear();
 		delete_transient( Pathly_Dashboard::CACHE );
 		Pathly_Replay::unschedule();
+		Pathly_Deploy_Signal::unschedule();
 	}
 
 	/**

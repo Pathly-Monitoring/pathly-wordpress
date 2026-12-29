@@ -42,6 +42,7 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase {
 		}
 		Functions\stubTranslationFunctions();
 		Functions\stubEscapeFunctions();
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
 		$this->options = array();
 		$store         = &$this->options;
 		Functions\when( 'get_option' )->alias(

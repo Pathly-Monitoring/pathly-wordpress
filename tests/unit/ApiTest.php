@@ -35,6 +35,29 @@ class ApiTest extends TestCase {
 		$this->assertSame( array( 'ok' => true ), $this->expecting( 'GET', '/v1/account' )->account() );
 	}
 
+	public function test_ownership_proof_calls_the_route_of_the_site() {
+		$this->expecting( 'GET', '/v1/sites/shop.example/ownership-proof' )->ownership_proof( 'https://shop.example/' );
+		$this->addToAssertionCount( 1 );
+	}
+
+	public function test_proposals_calls_the_route_of_the_site() {
+		$this->expecting( 'GET', '/v1/sites/shop.example/proposals' )->proposals( 'https://Shop.example/' );
+		$this->addToAssertionCount( 1 );
+	}
+
+	public function test_deploy_signal_calls_the_route_of_the_site() {
+		$this->expecting(
+			'POST',
+			'/v1/sites/shop.example/deployed',
+			array(
+				'url'    => 'https://shop.example/',
+				'source' => 'wordpress',
+				'reason' => 'manual',
+			)
+		)->deploy_signal( 'https://shop.example/', 'manual' );
+		$this->addToAssertionCount( 1 );
+	}
+
 	public function test_list_scenarios_first_page_and_next() {
 		$this->expecting( 'GET', '/v1/scenarios?limit=100' )->list_scenarios();
 		$this->expecting( 'GET', '/v1/scenarios?limit=100&cursor=abc' )->list_scenarios( 'abc' );
@@ -79,6 +102,11 @@ class ApiTest extends TestCase {
 	public function test_status_page_routes() {
 		$this->expecting( 'POST', '/v1/status-pages', array( 'name' => 'Shop' ) )->create_status_page( array( 'name' => 'Shop' ) );
 		$this->expecting( 'PATCH', '/v1/status-pages/p1', array( 'published' => false ) )->update_status_page( 'p1', array( 'published' => false ) );
+		$this->addToAssertionCount( 1 );
+	}
+
+	public function test_site_without_scheme_still_gives_its_host() {
+		$this->expecting( 'GET', '/v1/sites/shop.example/ownership-proof' )->ownership_proof( 'Shop.example/' );
 		$this->addToAssertionCount( 1 );
 	}
 }

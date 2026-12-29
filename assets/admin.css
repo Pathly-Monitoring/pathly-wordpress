@@ -49,3 +49,26 @@
 	background: #fff;
 	max-width: 640px;
 }
+
+.pathly-headline {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.pathly-headline--ok {
+	color: #0a5c4a;
+}
+
+.pathly-headline--fail {
+	color: #8a1f1f;
+}
+
+.pathly-headline--none {
+	color: #50575e;
+}
+
+.pathly-counts {
+	margin: 0 0 1em;
+	color: #50575e;
+}

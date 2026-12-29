@@ -23,14 +23,14 @@ Pathly surveille le chemin de vos visiteurs :
 L'extension relie votre site WordPress ou WooCommerce à votre compte Pathly :
 
 - **Ping posé pour vous.** Dès que la clé d'API est enregistrée, Pathly vérifie votre page d'accueil toutes les cinq minutes. Si un Ping existe déjà sur cette adresse, l'extension le reprend : pas de doublon.
-- **Flow préparé par Lumi.** Lumi, l'assistant de Pathly, reconnaît WooCommerce et WordPress et prépare un Flow : le tunnel de commande jusqu'à la page de paiement avec WooCommerce, sinon votre formulaire de contact ou votre connexion. Chaque Flow proposé est rejoué avant de vous être montré. Lumi ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test. Vous validez le Flow en un clic.
+- **Flow préparé par Pathly.** Pathly, l'agent IA de test, reconnaît WooCommerce et WordPress et prépare un Flow : le tunnel de commande jusqu'à la page de paiement avec WooCommerce, sinon votre formulaire de contact ou votre connexion. Chaque Flow proposé est rejoué avant de vous être montré. Pathly ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test. Vous validez le Flow en un clic.
 - **Rejoué après chaque mise à jour.** Quand WordPress, une extension ou un thème est mis à jour, l'extension demande à Pathly de rejouer le Flow. Une mise à jour qui casse le tunnel se voit en quelques minutes.
 - **Encart dans le tableau de bord.** État du Ping et du Flow, date et capture du dernier échec, votre offre et vos quotas, et un lien vers Pathly.
 - **Badge de statut, éteint par défaut.** Allumez-le, et le code court `[pathly_badge]` ou le bloc Badge Pathly affiche l'état de votre site.
 
 Les alertes (e-mail, Slack, Teams, webhooks…), le rapport PDF mensuel et l'historique sont dans Pathly.
 
-L'offre Solo, gratuite, sans carte et sans limite de durée, comprend un Flow et cinq Ping. Les offres payantes ajoutent des Flow, des intervalles plus courts et le travail en équipe : voir les [tarifs](https://pathlyhq.com/fr/pricing).
+50 Ping sont gratuits et l'essai de 14 jours est sans carte. Ensuite, chaque scénario coûte 7, 19 ou 49 € HT par mois, selon sa fréquence : voir les [tarifs](https://pathlyhq.com/fr/pricing).
 
 ### Service externe : Pathly
 
@@ -42,11 +42,11 @@ Une fois la clé enregistrée, l'extension n'appelle que `https://api.pathlyhq.c
 - les versions de WordPress et de l'extension, dans l'en-tête User-Agent ;
 - votre clé d'API, dans l'en-tête Authorization.
 
-Ces appels partent quand vous vous connectez, quand vous demandez à Lumi de préparer le Flow, quand vous le validez, quand vous allumez ou éteignez le badge, deux minutes après une mise à jour (pour rejouer le Flow), et au plus toutes les cinq minutes quand un administrateur ouvre le tableau de bord.
+Ces appels partent quand vous vous connectez, quand vous demandez à Pathly de préparer le Flow, quand vous le validez, quand vous allumez ou éteignez le badge, deux minutes après une mise à jour (pour rejouer le Flow), et au plus toutes les cinq minutes quand un administrateur ouvre le tableau de bord.
 
 L'extension n'envoie aucune donnée de client, de commande, de visiteur ou d'utilisateur.
 
-Pathly visite ensuite votre site depuis ses sondes, comme un visiteur. Sur un site que Lumi ne reconnaît pas, une IA en UE (Vertex AI, europe-west1) lit la structure et le texte de la page, jamais les captures, sans entraînement. Pathly tourne sur Google Cloud, en europe-west1 (Belgique).
+Pathly visite ensuite votre site depuis ses sondes, comme un visiteur. Sur un site que Pathly ne reconnaît pas, une IA en UE (Vertex AI, europe-west1) lit la structure et le texte de la page, jamais les captures, sans entraînement. Pathly tourne sur Google Cloud, en europe-west1 (Belgique).
 
 Badge allumé : le navigateur de vos visiteurs charge l'image du badge depuis les serveurs de Pathly.
 
@@ -61,13 +61,13 @@ Sur une boutique, un Flow ajoute un produit à un panier à chaque passage, avec
 ## FAQ
 
 **Est-ce gratuit ?**
-L'extension est gratuite. L'offre Solo de Pathly, gratuite et sans carte, couvre un site avec son Flow. Les offres payantes servent à surveiller plus de sites, plus de Flow, plus souvent.
+L'extension est gratuite. Le service Pathly s'essaie 14 jours sans carte. Ensuite, chaque scénario coûte 7, 19 ou 49 € HT par mois.
 
 **L'extension ralentit-elle mon site ?**
 Non. Elle ne fait rien sur les pages publiques, sauf afficher le badge si vous l'avez allumé. Les vérifications partent des serveurs de Pathly. Le rejeu après une mise à jour passe par WP-Cron et ne ralentit pas la mise à jour.
 
 **Le Flow va-t-il acheter quelque chose ou envoyer mon formulaire ?**
-Non. Lumi s'arrête avant le paiement et avant l'envoi d'un formulaire, et ne saisit que des valeurs de test. Chaque Flow est rejoué une fois avant de vous être montré, et c'est vous qui le validez.
+Non. Pathly s'arrête avant le paiement et avant l'envoi d'un formulaire, et ne saisit que des valeurs de test. Chaque Flow est rejoué une fois avant de vous être montré, et c'est vous qui le validez.
 
 **Où est stockée ma clé d'API ?**
 Dans la base de WordPress, chiffrée avec un secret tiré des clés de votre fichier wp-config.php. Elle n'est jamais réaffichée. Vous pouvez la révoquer dans Pathly à tout moment.
@@ -76,7 +76,7 @@ Dans la base de WordPress, chiffrée avec un secret tiré des clés de votre fic
 L'extension oublie la clé et les identifiants. La supprimer efface toutes ses options et tâches planifiées. Votre Ping, votre Flow et l'historique restent dans votre compte Pathly, où vous pouvez les supprimer.
 
 **Ça marche sans WooCommerce ?**
-Oui. Sans WooCommerce, Lumi prépare un Flow sur votre formulaire de contact, ou sur votre page de connexion.
+Oui. Sans WooCommerce, Pathly prépare un Flow sur votre formulaire de contact, ou sur votre page de connexion.
 
 **Ça marche sur un réseau multisite ?**
 Oui, site par site : chaque site se connecte avec sa propre clé. Supprimer l'extension nettoie tous les sites du réseau.
@@ -84,11 +84,11 @@ Oui, site par site : chaque site se connecte avec sa propre clé. Supprimer l'ex
 ## Légendes des captures (`captures/fr/`)
 
 1. Réglages, Pathly : collez votre clé d'API ou créez un compte gratuit.
-2. Lumi propose un Flow pour votre tunnel de commande : validez-le en un clic.
+2. Pathly propose un Flow pour votre tunnel de commande : validez-le en un clic.
 3. L'encart Pathly du tableau de bord : état du Ping et du Flow, dernier échec avec sa capture, offre et quotas.
 4. Le badge de statut, éteint par défaut, ici allumé : ajoutez-le avec le code court `[pathly_badge]` ou le bloc Badge Pathly.
 
 ## Journal des changements
 
 **0.1.0**
-- Première version : clé d'API, Ping posé pour vous, Flow préparé par Lumi, rejeu après les mises à jour, encart du tableau de bord, badge de statut (code court et bloc).
+- Première version : clé d'API, Ping posé pour vous, Flow préparé par Pathly, rejeu après les mises à jour, encart du tableau de bord, badge de statut (code court et bloc).

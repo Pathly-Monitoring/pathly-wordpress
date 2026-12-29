@@ -99,6 +99,18 @@ post connect --data-urlencode "pathly_api_key=sp_refused_0123456789abcdef"
 contains "notice-error" "error notice"
 wp option get pathly_api_key >/dev/null && fail "refused key saved"
 
+step "A key limited to one Space: the proposals answer 404, and no permanent warning is shown"
+post connect --data-urlencode "pathly_api_key=sp_space_0123456789abcdef"
+contains "notice-success" "Space key connected"
+wp transient delete pathly_dashboard >/dev/null || true
+curl -fsS -b "$JAR" "$BASE/wp-admin/" -o "$PAGE"
+contains "pathly-box" "dashboard box with a Space key"
+grep -q "pathly-error" "$PAGE" && fail "permanent warning shown for a key limited to one Space"
+grep -qi "proposal" "$PAGE" && fail "proposals counter shown for a key that cannot see them"
+[ "$(count 'GET /v1/sites/')" -ge "1" ] || fail "proposals route not asked"
+post disconnect
+wp option delete pathly_mock_calls >/dev/null || true
+
 step "Connect: the Ping is created on the home page, the key is stored encrypted"
 post connect --data-urlencode "pathly_api_key=sp_live_0123456789abcdef"
 contains "notice-success" "success notice"
@@ -118,7 +130,7 @@ calls | node -e '
 		for (const k of keys) if (!allowed.includes(k)) throw new Error("unexpected field " + k);
 	});'
 
-step "Lumi prepares the Flow, the administrator validates it"
+step "Pathly prepares the Flow, the administrator validates it"
 post flow_start
 contains "Validate this Flow" "proposal"
 contains "Add to cart, up to the payment page" "cart proposal"

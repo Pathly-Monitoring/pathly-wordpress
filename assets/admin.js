@@ -1,5 +1,5 @@
 /**
- * Settings, Pathly: reloads the page while Lumi explores the site.
+ * Settings, Pathly: reloads the page while Pathly explores the site.
  */
 ( function () {
 	var pending = document.querySelector( '[data-pathly-refresh]' );

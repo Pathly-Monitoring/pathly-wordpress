@@ -25,6 +25,16 @@ class Pathly_Dashboard {
 	private $factory;
 
 	/**
+	 * Passed and failed runs seen in the last page of runs.
+	 *
+	 * @var array{passed: int, failed: int}
+	 */
+	private $counts = array(
+		'passed' => 0,
+		'failed' => 0,
+	);
+
+	/**
 	 * Constructor.
 	 *
 	 * @param callable|null $factory Returns a Pathly_Api for a key.
@@ -70,38 +80,67 @@ class Pathly_Dashboard {
 		$ping_id  = (string) Pathly_State::get( 'ping_id', '' );
 		$flow_id  = (string) Pathly_State::get( 'flow_id', '' );
 		$data     = array(
-			'ping'    => null,
-			'flow'    => null,
-			'failure' => null,
-			'account' => null,
-			'error'   => '',
+			'ping'      => null,
+			'flow'      => null,
+			'failure'   => null,
+			'account'   => null,
+			'runs'      => array(
+				'passed' => 0,
+				'failed' => 0,
+			),
+			'proposals' => 0,
+			'error'     => '',
 		);
 		$attempts = array(
-			'ping'    => function () use ( $api, $ping_id ) {
+			'ping'      => function () use ( $api, $ping_id ) {
 				return '' === $ping_id ? null : $this->status_of( $api->get_scenario( $ping_id ) );
 			},
-			'flow'    => function () use ( $api, $flow_id ) {
+			'flow'      => function () use ( $api, $flow_id ) {
 				return '' === $flow_id ? null : $this->status_of( $api->get_scenario( $flow_id ) );
 			},
-			'failure' => function () use ( $api, $flow_id ) {
+			'failure'   => function () use ( $api, $flow_id ) {
 				return '' === $flow_id ? null : $this->last_failure( $api, $flow_id );
 			},
-			'account' => function () use ( $api ) {
+			'account'   => function () use ( $api ) {
 				return $api->account();
+			},
+			'proposals' => function () use ( $api ) {
+				return $this->count_items( $api->proposals( Pathly_Admin::site_url() ) );
 			},
 		);
 		foreach ( $attempts as $name => $attempt ) {
 			try {
 				$data[ $name ] = $attempt();
 			} catch ( Pathly_Api_Error $e ) {
-				// A route not deployed yet (404) leaves its part empty; anything else is shown once.
-				if ( ! $e->is_not_found() && '' === $data['error'] ) {
-					$data['error'] = $e->getMessage();
+				// A key limited to one Space gets a 404 on the proposals: that is normal, not a warning.
+				// The count is then simply not shown.
+				if ( 'proposals' === $name && $e->is_not_found() ) {
+					$data['proposals'] = null;
+					continue;
+				}
+				// Every failure is shown once, in plain words. The first one wins.
+				if ( '' === $data['error'] ) {
+					$data['error'] = self::explain( $name, $e );
 				}
 			}
 		}
+		$data['runs'] = $this->counts;
 		set_transient( self::CACHE, $data, self::CACHE_TTL );
 		return $data;
+	}
+
+	/**
+	 * What the administrator reads when one part of the box failed. A 404 is never silent.
+	 *
+	 * @param string           $part  Part of the box: `ping`, `flow`, `failure`, `account` or `proposals`.
+	 * @param Pathly_Api_Error $error Error of Pathly.
+	 * @return string
+	 */
+	public static function explain( $part, Pathly_Api_Error $error ) {
+		if ( ! $error->is_not_found() ) {
+			return $error->getMessage();
+		}
+		return __( 'Pathly did not find what this page asked for. Check that the site is added in Pathly and that the key is still active.', 'pathly' );
 	}
 
 	/**
@@ -125,6 +164,13 @@ class Pathly_Dashboard {
 		$runs  = $api->list_runs( $flow_id );
 		$items = isset( $runs['items'] ) && is_array( $runs['items'] ) ? $runs['items'] : array();
 		foreach ( $items as $run ) {
+			if ( isset( $run['status'] ) && 'ok' === $run['status'] ) {
+				++$this->counts['passed'];
+			} elseif ( isset( $run['status'] ) && in_array( $run['status'], array( 'fail', 'error' ), true ) ) {
+				++$this->counts['failed'];
+			}
+		}
+		foreach ( $items as $run ) {
 			if ( isset( $run['id'], $run['status'] ) && in_array( $run['status'], array( 'fail', 'error' ), true ) ) {
 				$detail = $api->get_run( (string) $run['id'] );
 				$at     = isset( $detail['created_at'] ) ? $detail['created_at'] : ( isset( $run['created_at'] ) ? $run['created_at'] : '' );
@@ -136,6 +182,48 @@ class Pathly_Dashboard {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Number of items in a list answer.
+	 *
+	 * @param array $answer Answer with an `items` list.
+	 * @return int
+	 */
+	private function count_items( array $answer ) {
+		return isset( $answer['items'] ) && is_array( $answer['items'] ) ? count( $answer['items'] ) : 0;
+	}
+
+	/**
+	 * The one sentence read in two seconds.
+	 *
+	 * @param array  $data Data of the box.
+	 * @param string $goal `cart`, `contact` or `login`.
+	 * @return array{0: string, 1: string} Sentence and CSS modifier (`ok`, `fail`, `none`).
+	 */
+	public static function headline( array $data, $goal ) {
+		$problems = 0;
+		foreach ( array( 'ping', 'flow' ) as $name ) {
+			if ( isset( $data[ $name ] ) && in_array( $data[ $name ], array( 'fail', 'error' ), true ) ) {
+				++$problems;
+			}
+		}
+		if ( 0 === $problems ) {
+			if ( '' === (string) $data['flow'] && '' === (string) $data['ping'] ) {
+				return array( __( 'Waiting for the first tests', 'pathly' ), 'none' );
+			}
+			return array( __( 'All good', 'pathly' ), 'ok' );
+		}
+		$where = array(
+			/* translators: %d: number of problems. */
+			'cart'    => _n( '%d problem on your cart', '%d problems on your cart', $problems, 'pathly' ),
+			/* translators: %d: number of problems. */
+			'contact' => _n( '%d problem on your contact form', '%d problems on your contact form', $problems, 'pathly' ),
+			/* translators: %d: number of problems. */
+			'login'   => _n( '%d problem on your login', '%d problems on your login', $problems, 'pathly' ),
+		);
+		$text  = isset( $where[ $goal ] ) ? $where[ $goal ] : $where['cart'];
+		return array( sprintf( $text, $problems ), 'fail' );
 	}
 
 	/**
@@ -175,6 +263,7 @@ class Pathly_Dashboard {
 		if ( '' !== $data['error'] ) {
 			echo '<p class="pathly-error">' . esc_html( $data['error'] ) . '</p>';
 		}
+		$this->render_headline( $data );
 		echo '<ul class="pathly-status">';
 		foreach ( array(
 			'Ping' => $data['ping'],
@@ -186,8 +275,32 @@ class Pathly_Dashboard {
 		echo '</ul>';
 		$this->render_failure( $data['failure'] );
 		$this->render_account( $data['account'] );
+		Pathly_Admin::deploy_form();
 		echo '<p><a href="' . esc_url( Pathly_Links::app() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Pathly', 'pathly' ) . '</a></p>';
 		echo '</div>';
+	}
+
+	/**
+	 * Prints the sentence of two seconds, the tests passed and the proposals.
+	 *
+	 * @param array $data Data of the box.
+	 * @return void
+	 */
+	private function render_headline( array $data ) {
+		list( $text, $modifier ) = self::headline( $data, Pathly_Flow::goal() );
+		echo '<p class="pathly-headline pathly-headline--' . esc_attr( $modifier ) . '">' . esc_html( $text ) . '</p>';
+		$passed = isset( $data['runs']['passed'] ) ? (int) $data['runs']['passed'] : 0;
+		echo '<p class="pathly-counts">';
+		/* translators: %d: number of tests passed. */
+		echo esc_html( sprintf( _n( '%d test passed', '%d tests passed', $passed, 'pathly' ), $passed ) );
+		// Null: Pathly does not show the proposals to this key. Nothing is printed rather than a false zero.
+		if ( isset( $data['proposals'] ) ) {
+			$proposals = (int) $data['proposals'];
+			echo ' · ';
+			/* translators: %d: number of proposals waiting. */
+			echo esc_html( sprintf( _n( '%d proposal', '%d proposals', $proposals, 'pathly' ), $proposals ) );
+		}
+		echo '</p>';
 	}
 
 	/**
@@ -235,7 +348,7 @@ class Pathly_Dashboard {
 				'flow'            => 'Flow',
 				'chain'           => 'Chain',
 				'runs'            => __( 'Runs', 'pathly' ),
-				'assistantTrials' => __( 'Lumi trials today', 'pathly' ),
+				'assistantTrials' => __( 'Assistant trials today', 'pathly' ),
 				'spaces'          => __( 'Spaces', 'pathly' ),
 			);
 			foreach ( $quotas as $name => $quota ) {

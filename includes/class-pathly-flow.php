@@ -1,6 +1,6 @@
 <?php
 /**
- * Flow of the site, prepared by Lumi.
+ * Flow of the site, prepared by Pathly.
  *
  * @package Pathly
  */
@@ -8,8 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Asks Lumi (the Pathly Flow assistant) to prepare the Flow of the site, then
- * saves the proposal the administrator validates. Lumi replays every proposal
+ * Asks Pathly to prepare the Flow of the site, then
+ * saves the proposal the administrator validates. Pathly replays every proposal
  * once before showing it.
  */
 class Pathly_Flow {
@@ -55,11 +55,11 @@ class Pathly_Flow {
 	}
 
 	/**
-	 * Starts a Lumi trial on the site.
+	 * Starts a Pathly trial on the site.
 	 *
 	 * @param string $site_url Home page address.
 	 * @return string Trial id.
-	 * @throws Pathly_Api_Error When Lumi is not available or the API refuses.
+	 * @throws Pathly_Api_Error When Pathly is not available or the API refuses.
 	 */
 	public function start( $site_url ) {
 		$detect = $this->api->assistant_detect( $site_url );
@@ -87,7 +87,7 @@ class Pathly_Flow {
 	}
 
 	/**
-	 * Message shown when Lumi cannot start.
+	 * Message shown when Pathly cannot start.
 	 *
 	 * @param string $reason Reason sent by the API.
 	 * @return string
@@ -95,14 +95,14 @@ class Pathly_Flow {
 	public static function unavailable_message( $reason ) {
 		switch ( $reason ) {
 			case 'quota':
-				return __( 'Lumi has used all its trials for today on your plan. Try again tomorrow.', 'pathly' );
+				return __( 'Pathly has used all its trials for today on your plan. Try again tomorrow.', 'pathly' );
 			case 'busy':
-				return __( 'Lumi is very busy right now. Try again in a minute.', 'pathly' );
+				return __( 'Pathly is very busy right now. Try again in a minute.', 'pathly' );
 			case 'unreachable':
 			case 'url_blocked':
 				return __( 'Pathly cannot reach this site from the internet. A site in maintenance mode, behind a password or on a local address cannot be watched.', 'pathly' );
 			default:
-				return __( 'Lumi is not available right now. You can create the Flow in Pathly.', 'pathly' );
+				return __( 'Pathly is not available right now. You can create the Flow in Pathly.', 'pathly' );
 		}
 	}
 
@@ -156,7 +156,7 @@ class Pathly_Flow {
 	public function save( $index, $site_url ) {
 		$id = (string) Pathly_State::get( 'trial_id', '' );
 		if ( '' === $id ) {
-			throw new Pathly_Api_Error( esc_html__( 'Ask Lumi to prepare the Flow first.', 'pathly' ) );
+			throw new Pathly_Api_Error( esc_html__( 'Ask Pathly to prepare the Flow first.', 'pathly' ) );
 		}
 		try {
 			$saved   = $this->api->assistant_save( $id, $index, 'Flow · ' . Pathly_Ping::normalize( $site_url ) );

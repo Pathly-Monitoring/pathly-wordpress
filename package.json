@@ -7,7 +7,8 @@
     "env": "wp-env",
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
-    "test:integration": "bash tests/integration/run.sh"
+    "test:integration": "bash tests/integration/run.sh",
+    "i18n:check": "node bin/check-i18n.js"
   },
   "devDependencies": {
     "@wordpress/env": "11.17.0",

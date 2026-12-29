@@ -2,15 +2,17 @@
 
 [Français](README.fr.md)
 
-WordPress plugin for [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-wordpress). *Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold.*
+WordPress plugin for [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-wordpress). *Pathly, the AI testing agent. It tests your site like a visitor and tells you when something stops working. Per scenario and per month, excluding VAT: 7, 19 or 49 EUR, 14-day trial.*
 
 The plugin is a client of the public Pathly API (`https://api.pathlyhq.com/v1`):
 
-- **Settings, Pathly** (administrators only): paste an API key, or create a free account.
+- **Settings, Pathly** (administrators only): paste an API key, or create an account.
 - **Ping set up for you** on the home page as soon as the key is valid. An existing Ping on the same address is reused, never duplicated.
-- **Flow prepared by Lumi**, the Pathly assistant: checkout up to the payment page with WooCommerce, otherwise contact form or login. The administrator validates it in one click.
+- **Flow prepared by Pathly**: checkout up to the payment page with WooCommerce, otherwise contact form or login. The administrator validates it in one click.
 - **Replay after updates**: `upgrader_process_complete` (WordPress, plugin or theme update) queues `POST /v1/scenarios/{id}/run` two minutes later with WP-Cron.
-- **Dashboard box**: Ping and Flow status, date and screenshot of the last failure, plan and quotas, link to Pathly.
+- **"I updated" signal**: `upgrader_process_complete` and `switch_theme` queue `POST /v1/sites/{site}/deployed` two minutes later; the button "I just updated my site" sends it at once. See `docs/api-v7.md`.
+- **Ownership proof in one click**: when the key is saved, the plugin asks `GET /v1/sites/{site}/ownership-proof` and prints the verification tag in `wp_head`.
+- **Dashboard box**, readable in two seconds: "All good" or "1 problem on your cart", tests passed, proposals, last failure with its screenshot, plan and quotas.
 - **Status badge**, off by default: `[pathly_badge]` shortcode and `pathly/badge` block.
 
 Requirements: WordPress 6.4+, PHP 7.4+. WooCommerce is optional.
@@ -33,6 +35,9 @@ Requirements: WordPress 6.4+, PHP 7.4+. WooCommerce is optional.
 | `POST /v1/scenarios/{id}/run` | `runs:trigger` |
 | `GET /v1/runs`, `GET /v1/runs/{id}` (with `screenshotUrl`) | `runs:read` |
 | `GET /v1/account` | `org:read` |
+| `GET /v1/sites/{site}/ownership-proof` | `org:read` |
+| `POST /v1/sites/{site}/deployed` | `runs:trigger` |
+| `GET /v1/sites/{site}/proposals` (not for a key limited to one Space) | `scenarios:read` |
 | `POST /v1/flow-assistant/detect`, `POST /v1/flow-assistant/trials`, `GET /v1/flow-assistant/trials/{id}` | `assistant:run` |
 | `POST /v1/flow-assistant/trials/{id}/save` | `assistant:save` |
 | `POST /v1/status-pages`, `PATCH /v1/status-pages/{id}` | `status:read`, `status:write` |
