@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/Pathly-Monitoring/pathly-wordpress/compare/v0.3.0...v0.4.0) (2026-12-29)
+
+
+### Features
+
+* extension Pathly pour WordPress et WooCommerce ([7b07daf](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/7b07daf83c0ede8f7064dc4bf19109885fbec9f4))
+* module WordPress 0.3.0, preuve de propriété, signal de mise à jour, désinstallation propre ([#9](https://github.com/Pathly-Monitoring/pathly-wordpress/issues/9)) ([e986b26](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/e986b267942f0acc4a21e51110f43c8a3dac7f4c))
+
+
+### Bug Fixes
+
+* l'adresse de l'extension pointe vers la page des modules ([1b4380f](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/1b4380fa6c269fc5d36c3b4e396bbaf7c2338fbb))
+* le contributeur WordPress.org est le compte pathly ([b31af92](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/b31af92e8594723b08c0385d686e24951aad7edc))
+* le port compte pour retrouver le Ping et le Flow d'un site ([ba0aff4](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/ba0aff4a8ab08d05a9f6ce50e87b3cf520a76e1c))
+* même nom d'extension dans pathly.php et dans readme.txt ([0bfe987](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/0bfe987ced4ba38fda565c18384a558072f6d4a4))
+* revue WordPress.org, traductions par translate.wordpress.org et CI stable ([#7](https://github.com/Pathly-Monitoring/pathly-wordpress/issues/7)) ([673aa64](https://github.com/Pathly-Monitoring/pathly-wordpress/commit/673aa64be158e82eff38b312b6dad023452eee55))
+
 ## 0.3.0 (2026-12-22)
 
 ### Features
